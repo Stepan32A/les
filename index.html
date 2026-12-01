@@ -15,6 +15,7 @@ LAYOUT: сцена на весь экран, сводка сверху, карт
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden}
 #scene{position:fixed;inset:0}#scene canvas{display:block;touch-action:none}
+.tgo{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:10px;background:#2aabee;color:#fff;font:500 13px Rubik,sans-serif;text-decoration:none}.tgo[hidden]{display:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;color:var(--mute)}
 .hud{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;padding:12px 16px 0;pointer-events:none}
 .brand,.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.12);pointer-events:auto}
@@ -60,14 +61,14 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1d2a22;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.show{opacity:1}
-@media(max-width:600px){#rHide .ht{display:none}#rHide{min-width:34px;padding:0 6px}.hud{padding:8px 8px 0;gap:6px;flex-wrap:nowrap}.brand{padding:6px 10px;border-radius:12px;flex:none}.brand p{font-size:10px;max-width:120px;white-space:normal}h1{font-size:15px}.repw{width:min(230px,60vw);margin-left:auto}.repw .br{width:78px;height:36px}.repw .tl{left:-24px;top:-20px}.repw .bm{right:-12px;bottom:-16px}.repw .kpi{border-width:4px}.kpi{gap:5px;padding:6px 9px;width:100%}.kpi .row{gap:10px}.kpi span{font-size:10px}.kpi b{font-size:13px}.rhead b{font-size:13px}.logi{width:16px;height:16px;vertical-align:-3px}.rbtn{min-height:30px;font-size:12px;padding:0 8px}.rt{font-size:11px}.tag{padding:2px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.tag b{font-size:10px}.tag span{font-size:10px}.tag::after{bottom:-4px;margin-left:-4px;border-width:4px}#bar{gap:6px;padding:6px 8px 10px}#bar button{min-height:34px;border-radius:17px;font-size:12px;padding:0 10px;gap:6px}.dot{width:8px;height:8px}
+@media(max-width:600px){#rHide .ht{display:none}.brand{max-width:44vw}.tgo{font-size:11px;padding:4px 7px;margin-top:4px}.rhead{gap:4px}.rhead b{font-size:12px}.rbtn{font-size:11px!important;padding:0 6px!important;min-height:28px!important}#rHide{min-width:34px;padding:0 6px}.hud{padding:8px 8px 0;gap:6px;flex-wrap:nowrap}.brand{padding:6px 10px;border-radius:12px;flex:none}.brand p{font-size:10px;max-width:120px;white-space:normal}h1{font-size:15px}.repw{width:min(230px,60vw);margin-left:auto}.repw .br{width:78px;height:36px}.repw .tl{left:-24px;top:-20px}.repw .bm{right:-12px;bottom:-16px}.repw .kpi{border-width:4px}.kpi{gap:5px;padding:6px 9px;width:100%}.kpi .row{gap:10px}.kpi span{font-size:10px}.kpi b{font-size:13px}.rhead b{font-size:13px}.logi{width:16px;height:16px;vertical-align:-3px}.rbtn{min-height:30px;font-size:12px;padding:0 8px}.rt{font-size:11px}.tag{padding:2px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.tag b{font-size:10px}.tag span{font-size:10px}.tag::after{bottom:-4px;margin-left:-4px;border-width:4px}#bar{gap:6px;padding:6px 8px 10px}#bar button{min-height:34px;border-radius:17px;font-size:12px;padding:0 10px;gap:6px}.dot{width:8px;height:8px}
 #sheet{left:10px;right:10px;width:auto;top:auto;bottom:70px;max-height:56vh}}
 </style></head><body>
 <div id="scene"></div>
 <div id="load">Сажаю деревья…</div>
 <div id="tags"></div>
 <header class="hud">
- <div class="brand"><h1>Лес БОБРА</h1><p id="sub"></p></div>
+ <div class="brand"><h1>Лес БОБРА</h1><p id="sub"></p><a id="tgo" class="tgo" href="https://t.me/bobr_gold_shop_bot?start=les">🌲 Открыть мой лес в Telegram</a></div>
  <div class="repw"><svg class="br tl" viewBox="0 0 170 80" aria-hidden="true"><defs><path id="oakL" d="M0 0C3-5 9-6 9-2C13-5 18-2 14 2C19 3 18 9 12 8C14 13 8 16 5 11C3 16-3 14 0 8C-4 9-6 4-1 2Z"/></defs>
 <path d="M8 66C40 52 70 40 160 14" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 42C80 56 92 60 104 62" stroke="#6b4423" stroke-width="3" fill="none" stroke-linecap="round"/>
 <g fill="#5f8f3a" stroke="#3f6a26" stroke-width=".8"><use href="#oakL" transform="translate(30 50) rotate(-120) scale(1.6)"/><use href="#oakL" transform="translate(52 46) rotate(40) scale(1.7)"/><use href="#oakL" transform="translate(88 34) rotate(-150) scale(1.8)"/><use href="#oakL" transform="translate(118 26) rotate(30) scale(1.6)"/><use href="#oakL" transform="translate(146 18) rotate(-60) scale(1.5)"/></g>
@@ -129,9 +130,9 @@ function slotFor(n,k,i){if(n==='ВОЛК')return WOLFS[k%3];const b=SLOT[n]||SPA
 function build(p){P=p;LIVE=!!p.t;D=[];const cnt={};   // один зверь на каждый счёт, где стоит советник
  p.b.forEach(b=>b.a.forEach(a=>{const k=KIND[b.n]||['wolf',0x9a8f80],n=cnt[b.n]=(cnt[b.n]||0)+1;
   D.push({name:b.n,label:(RU[b.n]||b.n)+(b.a.length>1?' '+String(a.l).slice(-4):''),hlabel:(RU[b.n]||b.n)+(b.a.length>1?' '+n:''),kind:k[0],color:k[1],tanya:!!k[2],acc:[a],pos:slotFor(b.n,n-1,D.length),
-   bal:+a.bal||0,day:+a.day||0,week:+a.wk||0,orders:+a.o||0,dd:a.bal>0?Math.max(0,(a.bal-a.eq)/a.bal*100):0,st:a.o>0?'trade':'rest',demo:!!a.d,hungry:(+a.eq||0)<5})}))}
+   bal:+a.bal||0,day:+a.day||0,week:+a.wk||0,orders:+a.o||0,dd:a.bal>0?Math.max(0,(a.bal-a.eq)/a.bal*100):0,st:a.o>0||a.w?'trade':'rest',demo:!!a.d,hungry:(+a.eq||0)<5})}))}
 const $=id=>document.getElementById(id);
-const ST={trade:['Торгует',0x2f9e44],rest:['Ждёт сигнал',0x9aa59f],pause:['На паузе',0xe8a317]};
+const ST={trade:['Торгует',0x2f9e44],rest:['На паузе — спит',0x9aa59f],pause:['На паузе',0xe8a317]};
 const ringColor=d=>d.st==='trade'&&d.day<0?0xd6453d:ST[d.st][1];
 const hex=n=>'#'+n.toString(16).padStart(6,'0');
 const cls=v=>v>0.004?'up':v<-0.004?'dn':'';
@@ -384,20 +385,21 @@ function paint(){let day=0,work=0;const accs={};
   d.chip.lastChild.textContent=LB(d);d.el.firstChild.textContent=(d.demo?'ДЕМО · ':'')+LB(d)+(d.hungry?' · голоден':d.st==='rest'?' · zZ':'');
   d.el.lastChild.textContent=money(d.day);d.el.lastChild.className=cls(d.day);d.dot.style.background=hex(ringColor(d))});
  const A=Object.values(accs),br={};let bal=0,real=0;A.forEach(a=>{bal+=+a.bal||0;if(!a.d)real++;br[a.br]=(br[a.br]||0)+1});
- $('kDay').textContent=money(day);$('kDay').className=cls(day);$('kBal').textContent=USD(bal);
- $('kSt').textContent=work+' торгуют · '+(D.length-work)+' отдыхают';
+ if(A.length&&A.every(a=>a.ad!==undefined)){day=A.reduce((s,a)=>s+(+a.ad||0),0)}const b0=bal-day;   // как FXmonitor: весь счёт
+ $('kDay').textContent=money(day)+(LIVE&&b0>0?' · '+(day>=0?'+':'−')+Math.abs(day/b0*100).toFixed(2)+'%':'');$('kDay').className=cls(day);$('kBal').textContent=USD(bal);
+ $('kSt').textContent=work+' работают · '+(D.length-work)+' спят';
  $('kAcc').textContent=real+' рабочих · '+(A.length-real)+' демо';
  $('kBr').textContent=Object.entries(br).map(([k,n])=>k+' '+n).join(' · ')||'—';
- $('kWk').textContent=money(D.reduce((s,d)=>s+d.week,0));$('kWk').className=cls(D.reduce((s,d)=>s+d.week,0));
+ const wk=A.length&&A.every(a=>a.aw!==undefined)?A.reduce((s,a)=>s+(+a.aw||0),0):D.reduce((s,d)=>s+d.week,0);$('kWk').textContent=money(wk);$('kWk').className=cls(wk);
  const tb=$('rBody');tb.replaceChildren();
  A.forEach(a=>{const tr=document.createElement('tr'),who=D.filter(d=>d.acc.some(x=>x.l===a.l)).map(LB).join(', '),
-  dayA=D.reduce((s,d)=>s+d.acc.filter(x=>x.l===a.l).reduce((q,x)=>q+(+x.day||0),0),0),dd=a.bal>0?(a.bal-a.eq)/a.bal*100:0;
+  dayA=a.ad!==undefined?+a.ad:D.reduce((s,d)=>s+d.acc.filter(x=>x.l===a.l).reduce((q,x)=>q+(+x.day||0),0),0),dd=a.bal>0?(a.bal-a.eq)/a.bal*100:0;
   [[a.br+' '+AC(a)+(a.d?' · демо':''),''],[who,''],[USD(+a.bal||0),'n'],[USD(+a.eq||0),'n'],[money(dayA),'n '+cls(dayA)],[dd.toFixed(1)+'%','n']]
    .forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;td.className=c;tr.append(td)});tb.append(tr)});
- $('sub').textContent=LIVE?'Данные на '+new Date(P.t*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+(window.WXT||''):'Пример данных · '+(window.WXT||'')+' · откройте из бота';
+ $('tgo').hidden=LIVE;$('sub').textContent=LIVE?'Данные на '+new Date(P.t*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+(window.WXT||''):'Пример данных · '+(window.WXT||'')+' · откройте из бота';
  if(sel<0)return;const d=D[sel];
  $('sName').textContent=LB(d);$('sAcc').textContent=d.acc.length+(d.acc.length>1?' счёта':' счёт');$('sDot').style.background=hex(ringColor(d));
- $('sSt').textContent=d.st==='trade'?(d.day<0?'Торгует, сегодня в минусе':'Торгует'):'Ждёт сигнал';
+ $('sSt').textContent=d.st==='trade'?(d.orders?(d.day<0?'Торгует, сегодня в минусе':'Торгует'):'Работает, ждёт сигнал'):'На паузе — спит';
  $('sBal').textContent=USD(d.bal);$('sDay').textContent=money(d.day);$('sDay').className=cls(d.day);
  $('sWeek').textContent=money(d.week);$('sWeek').className=cls(d.week);$('sDd').textContent=d.dd.toFixed(1)+'%';$('sOrd').textContent=d.orders;
  const box=$('sAccs');box.replaceChildren();
