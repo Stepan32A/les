@@ -26,7 +26,7 @@ h1{font-size:22px;line-height:1.1;margin:0}
 .logi{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
 .kpi{display:grid;gap:10px;width:100%;max-height:calc(100vh - 90px);overflow:auto}
 .kpi .row{display:flex;gap:16px;flex-wrap:wrap}
-.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.rhead b{font-size:16px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.rhead b{flex:1}#rHide span{display:inline}.rhead b{font-size:16px}
 .rbtn{min-height:36px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer;padding:0 10px}
 .kpi.min .full{display:none}
 .rt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.rt th{font-weight:500;color:var(--mute);text-align:left;padding:4px 6px 4px 0}
@@ -60,7 +60,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1d2a22;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.show{opacity:1}
-@media(max-width:600px){.hud{padding:8px 8px 0;gap:6px;flex-wrap:nowrap}.brand{padding:6px 10px;border-radius:12px;flex:none}.brand p{font-size:10px;max-width:120px;white-space:normal}h1{font-size:15px}.repw{width:min(230px,60vw);margin-left:auto}.repw .br{width:78px;height:36px}.repw .tl{left:-24px;top:-20px}.repw .bm{right:-12px;bottom:-16px}.repw .kpi{border-width:4px}.kpi{gap:5px;padding:6px 9px;width:100%}.kpi .row{gap:10px}.kpi span{font-size:10px}.kpi b{font-size:13px}.rhead b{font-size:13px}.logi{width:16px;height:16px;vertical-align:-3px}.rbtn{min-height:30px;font-size:12px;padding:0 8px}.rt{font-size:11px}.tag{padding:2px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.tag b{font-size:10px}.tag span{font-size:10px}.tag::after{bottom:-4px;margin-left:-4px;border-width:4px}#bar{gap:6px;padding:6px 8px 10px}#bar button{min-height:34px;border-radius:17px;font-size:12px;padding:0 10px;gap:6px}.dot{width:8px;height:8px}
+@media(max-width:600px){#rHide .ht{display:none}#rHide{min-width:34px;padding:0 6px}.hud{padding:8px 8px 0;gap:6px;flex-wrap:nowrap}.brand{padding:6px 10px;border-radius:12px;flex:none}.brand p{font-size:10px;max-width:120px;white-space:normal}h1{font-size:15px}.repw{width:min(230px,60vw);margin-left:auto}.repw .br{width:78px;height:36px}.repw .tl{left:-24px;top:-20px}.repw .bm{right:-12px;bottom:-16px}.repw .kpi{border-width:4px}.kpi{gap:5px;padding:6px 9px;width:100%}.kpi .row{gap:10px}.kpi span{font-size:10px}.kpi b{font-size:13px}.rhead b{font-size:13px}.logi{width:16px;height:16px;vertical-align:-3px}.rbtn{min-height:30px;font-size:12px;padding:0 8px}.rt{font-size:11px}.tag{padding:2px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}.tag b{font-size:10px}.tag span{font-size:10px}.tag::after{bottom:-4px;margin-left:-4px;border-width:4px}#bar{gap:6px;padding:6px 8px 10px}#bar button{min-height:34px;border-radius:17px;font-size:12px;padding:0 10px;gap:6px}.dot{width:8px;height:8px}
 #sheet{left:10px;right:10px;width:auto;top:auto;bottom:70px;max-height:56vh}}
 </style></head><body>
 <div id="scene"></div>
@@ -74,7 +74,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 <g fill="#c98a2b" stroke="#8a5a1a" stroke-width=".8"><use href="#oakL" transform="translate(104 62) rotate(80) scale(1.4)"/></g>
 <ellipse cx="80" cy="50" rx="5" ry="7" fill="#b07a3a"/><path d="M74 46Q80 39 86 46Z" fill="#6b4a2a"/><ellipse cx="92" cy="54" rx="4.5" ry="6.5" fill="#c08a4a"/><path d="M87 50Q92 44 97 50Z" fill="#6b4a2a"/></svg>
  <section class="kpi" id="rep" aria-label="Отчёт">
-  <div class="rhead"><b><svg class="logi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8a5a2b"/><circle cx="12" cy="12" r="8.5" fill="#d9b07a"/><circle cx="12" cy="12" r="6" fill="none" stroke="#b07a3a" stroke-width="1"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#b07a3a" stroke-width="1"/><path d="M12 12L20 6" stroke="#6b4423" stroke-width="1.2"/></svg>Отчёт</b><button class="rbtn" id="rToggle" type="button" aria-expanded="true">Свернуть</button></div>
+  <div class="rhead"><b><svg class="logi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8a5a2b"/><circle cx="12" cy="12" r="8.5" fill="#d9b07a"/><circle cx="12" cy="12" r="6" fill="none" stroke="#b07a3a" stroke-width="1"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#b07a3a" stroke-width="1"/><path d="M12 12L20 6" stroke="#6b4423" stroke-width="1.2"/></svg>Отчёт</b><button class="rbtn" id="rHide" type="button" aria-pressed="false" aria-label="Скрыть счета" title="Скрыть счета"><span>🙈</span><span class="ht"> Скрыть счета</span></button><button class="rbtn" id="rToggle" type="button" aria-expanded="true">Свернуть</button></div>
   <div class="row"><div><span>Сегодня</span><b id="kDay"></b></div><div><span>Баланс всех</span><b id="kBal"></b></div><div class="full"><span>За неделю</span><b id="kWk"></b></div></div>
   <div class="row full"><div><span>Звери</span><b id="kSt"></b></div><div><span>Счета</span><b id="kAcc"></b></div><div><span>Брокеры</span><b id="kBr"></b></div></div>
   <div class="full" style="overflow-x:auto"><table class="rt"><thead><tr><th>Счёт</th><th>Звери</th><th class="n">Баланс</th><th class="n">Средства</th><th class="n">Сегодня</th><th class="n">Просадка</th></tr></thead><tbody id="rBody"></tbody></table></div>
@@ -128,7 +128,7 @@ const WOLFS=[[-6.9,-18.1],[-3.2,-20.4],[-9.2,-15.4]],OFF=[[0,0],[2.8,1.6],[-2.8,
 function slotFor(n,k,i){if(n==='ВОЛК')return WOLFS[k%3];const b=SLOT[n]||SPARE[i%4],o=OFF[k%5];return[b[0]+o[0],b[1]+o[1]]}
 function build(p){P=p;LIVE=!!p.t;D=[];const cnt={};   // один зверь на каждый счёт, где стоит советник
  p.b.forEach(b=>b.a.forEach(a=>{const k=KIND[b.n]||['wolf',0x9a8f80],n=cnt[b.n]=(cnt[b.n]||0)+1;
-  D.push({name:b.n,label:(RU[b.n]||b.n)+(b.a.length>1?' '+String(a.l).slice(-4):''),kind:k[0],color:k[1],tanya:!!k[2],acc:[a],pos:slotFor(b.n,n-1,D.length),
+  D.push({name:b.n,label:(RU[b.n]||b.n)+(b.a.length>1?' '+String(a.l).slice(-4):''),hlabel:(RU[b.n]||b.n)+(b.a.length>1?' '+n:''),kind:k[0],color:k[1],tanya:!!k[2],acc:[a],pos:slotFor(b.n,n-1,D.length),
    bal:+a.bal||0,day:+a.day||0,week:+a.wk||0,orders:+a.o||0,dd:a.bal>0?Math.max(0,(a.bal-a.eq)/a.bal*100):0,st:a.o>0?'trade':'rest',demo:!!a.d,hungry:(+a.eq||0)<5})}))}
 const $=id=>document.getElementById(id);
 const ST={trade:['Торгует',0x2f9e44],rest:['Ждёт сигнал',0x9aa59f],pause:['На паузе',0xe8a317]};
@@ -371,41 +371,43 @@ const clouds=[...Array(9)].map((_,i)=>{const g=new THREE.Group(),a=i/9*6.283,R=3
  g.scale.setScalar(1+(i%3)*.35);S.add(g);return g});
 
 // подписи и панель
-const tags=$('tags'),bar=$('bar');
+const ACI={};const tags=$('tags'),bar=$('bar');
 D.forEach((d,i)=>{const el=document.createElement('button');el.type='button';el.className='tag';
  el.append(document.createElement('b'),document.createElement('span'));el.addEventListener('click',()=>select(i));tags.append(el);d.el=el;
  const c=document.createElement('button');c.type='button';const dot=document.createElement('i');dot.className='dot';
- c.append(dot,document.createTextNode(d.label));c.addEventListener('click',()=>select(i));bar.append(c);d.dot=dot});
-let sel=-1,goal=null;
+ c.append(dot,document.createTextNode(d.label));c.addEventListener('click',()=>select(i));bar.append(c);d.dot=dot;d.chip=c;d.acc.forEach(a=>ACI[a.l]=1)});
+let sel=-1,goal=null,HIDE=false;   // «Скрыть счета» — для скриншотов: без номеров и балансов, заработок виден
+try{HIDE=localStorage.getItem('lesHide')==='1'}catch(e){}
+const LB=d=>HIDE?d.hlabel:d.label,AC=a=>HIDE?'счёт '+(Object.keys(ACI).indexOf(String(a.l))+1):a.l,USD=v=>HIDE?'$ •••':'$'+fmt(v);
 function paint(){let day=0,work=0;const accs={};
  D.forEach(d=>{day+=d.day;if(d.st==='trade')work++;d.acc.forEach(a=>{accs[a.l]=a});
-  d.el.firstChild.textContent=(d.demo?'ДЕМО · ':'')+d.label+(d.hungry?' · голоден':d.st==='rest'?' · zZ':'');
+  d.chip.lastChild.textContent=LB(d);d.el.firstChild.textContent=(d.demo?'ДЕМО · ':'')+LB(d)+(d.hungry?' · голоден':d.st==='rest'?' · zZ':'');
   d.el.lastChild.textContent=money(d.day);d.el.lastChild.className=cls(d.day);d.dot.style.background=hex(ringColor(d))});
  const A=Object.values(accs),br={};let bal=0,real=0;A.forEach(a=>{bal+=+a.bal||0;if(!a.d)real++;br[a.br]=(br[a.br]||0)+1});
- $('kDay').textContent=money(day);$('kDay').className=cls(day);$('kBal').textContent='$'+fmt(bal);
+ $('kDay').textContent=money(day);$('kDay').className=cls(day);$('kBal').textContent=USD(bal);
  $('kSt').textContent=work+' торгуют · '+(D.length-work)+' отдыхают';
  $('kAcc').textContent=real+' рабочих · '+(A.length-real)+' демо';
  $('kBr').textContent=Object.entries(br).map(([k,n])=>k+' '+n).join(' · ')||'—';
  $('kWk').textContent=money(D.reduce((s,d)=>s+d.week,0));$('kWk').className=cls(D.reduce((s,d)=>s+d.week,0));
  const tb=$('rBody');tb.replaceChildren();
- A.forEach(a=>{const tr=document.createElement('tr'),who=D.filter(d=>d.acc.some(x=>x.l===a.l)).map(d=>d.label).join(', '),
+ A.forEach(a=>{const tr=document.createElement('tr'),who=D.filter(d=>d.acc.some(x=>x.l===a.l)).map(LB).join(', '),
   dayA=D.reduce((s,d)=>s+d.acc.filter(x=>x.l===a.l).reduce((q,x)=>q+(+x.day||0),0),0),dd=a.bal>0?(a.bal-a.eq)/a.bal*100:0;
-  [[a.br+' '+a.l+(a.d?' · демо':''),''],[who,''],['$'+fmt(+a.bal||0),'n'],['$'+fmt(+a.eq||0),'n'],[money(dayA),'n '+cls(dayA)],[dd.toFixed(1)+'%','n']]
+  [[a.br+' '+AC(a)+(a.d?' · демо':''),''],[who,''],[USD(+a.bal||0),'n'],[USD(+a.eq||0),'n'],[money(dayA),'n '+cls(dayA)],[dd.toFixed(1)+'%','n']]
    .forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;td.className=c;tr.append(td)});tb.append(tr)});
  $('sub').textContent=LIVE?'Данные на '+new Date(P.t*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+(window.WXT||''):'Пример данных · '+(window.WXT||'')+' · откройте из бота';
  if(sel<0)return;const d=D[sel];
- $('sName').textContent=d.label;$('sAcc').textContent=d.acc.length+(d.acc.length>1?' счёта':' счёт');$('sDot').style.background=hex(ringColor(d));
+ $('sName').textContent=LB(d);$('sAcc').textContent=d.acc.length+(d.acc.length>1?' счёта':' счёт');$('sDot').style.background=hex(ringColor(d));
  $('sSt').textContent=d.st==='trade'?(d.day<0?'Торгует, сегодня в минусе':'Торгует'):'Ждёт сигнал';
- $('sBal').textContent='$'+fmt(d.bal);$('sDay').textContent=money(d.day);$('sDay').className=cls(d.day);
+ $('sBal').textContent=USD(d.bal);$('sDay').textContent=money(d.day);$('sDay').className=cls(d.day);
  $('sWeek').textContent=money(d.week);$('sWeek').className=cls(d.week);$('sDd').textContent=d.dd.toFixed(1)+'%';$('sOrd').textContent=d.orders;
  const box=$('sAccs');box.replaceChildren();
  d.acc.forEach(a=>{const r=document.createElement('div');r.className='acc';
-  const top=document.createElement('div');top.className='top';const t=document.createElement('span');t.textContent=a.br+' · '+a.l;
+  const top=document.createElement('div');top.className='top';const t=document.createElement('span');t.textContent=a.br+' · '+AC(a);
   if(a.d){const bd=document.createElement('i');bd.className='badge';bd.textContent='демо';t.append(bd)}
   const v=document.createElement('span');v.textContent=money(+a.day||0);v.className=cls(+a.day||0);top.append(t,v);
-  const num=document.createElement('div');num.className='num';num.textContent='Баланс $'+fmt(+a.bal||0)+' · средства $'+fmt(+a.eq||0)+' · сделок '+(a.o||0);
+  const num=document.createElement('div');num.className='num';num.textContent='Баланс '+USD(+a.bal||0)+' · средства '+USD(+a.eq||0)+' · сделок '+(a.o||0);
   r.append(top,num);
-  if(P.own&&a.o>0){const bt=document.createElement('button');bt.type='button';bt.textContent='Закрыть сделки '+d.name+' на '+a.l;
+  if(P.own&&a.o>0&&!HIDE){const bt=document.createElement('button');bt.type='button';bt.textContent='Закрыть сделки '+d.name+' на '+a.l;
    bt.addEventListener('click',()=>{ASK={l:a.l,n:d.name};$('askT').textContent='Закрыть все сделки '+d.name+' на счёте '+a.l+' ('+a.o+')? Бот спросит ещё раз.';$('ask').hidden=false});r.append(bt)}
   box.append(r)});
  $('sNote').textContent=d.hungry?'Счёт почти пуст — зверь голодный и не торгует. Кормит его только заработок.':P.own?'Команда уходит в бот, он переспросит. Советник может открыть новую серию по своему сигналу.':'Только просмотр.'}
@@ -415,9 +417,12 @@ function select(i){sel=i;D[i].reactAt=performance.now();goal=D[i].root.position.
 let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
 $('close').addEventListener('click',()=>{$('sheet').hidden=true;sel=-1;D.forEach(d=>d.el.classList.remove('on'))});
 $('no').addEventListener('click',()=>{$('ask').hidden=true});
+function setHide(h){HIDE=h;const b=$('rHide'),t=h?'Показать счета':'Скрыть счета';b.firstChild.textContent=h?'👁':'🙈';b.lastChild.textContent=' '+t;b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',String(h));try{localStorage.setItem('lesHide',h?'1':'')}catch(e){}paint()}
+$('rHide').addEventListener('click',()=>setHide(!HIDE));
 function setRep(min){$('rep').classList.toggle('min',min);$('rToggle').textContent=min?'Развернуть':'Свернуть';$('rToggle').setAttribute('aria-expanded',String(!min));try{localStorage.setItem('lesRepMin',min?'1':'')}catch(e){}}
 $('rToggle').addEventListener('click',()=>setRep(!$('rep').classList.contains('min')));
 {let m=innerWidth<600;try{const v=localStorage.getItem('lesRepMin');if(v!==null)m=v==='1'}catch(e){}setRep(m)}
+if(HIDE)setHide(true);
 $('yes').addEventListener('click',()=>{$('ask').hidden=true;if(!ASK)return;
  if(TG&&TG.sendData){TG.sendData(JSON.stringify({c:'close',l:ASK.l,n:ASK.n}))}
  else toast('Управление работает только из бота BOBR Shop')});
