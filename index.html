@@ -145,6 +145,7 @@ const money=v=>(v>0.004?'+':v<-0.004?'−':'')+'$'+fmt(v);
 function run(){
 if(!window.THREE||!THREE.OrbitControls){$('load').textContent='Не удалось загрузить 3D. Проверь интернет и открой снова.';return}
 const wrap=$('scene');
+const QS=new URLSearchParams(location.search),QH=QS.get('h');if(QH!==null&&window.LES_HOUR==null&&isFinite(+QH))window.LES_HOUR=+QH;   // ?h=13 — час для снимка отчёта (всегда день)
 const HOUR=()=>{const d=new Date();return window.LES_HOUR??d.getHours()+d.getMinutes()/60};   // день и ночь по часам компьютера (солнце 7:00–19:00)
 const night=(h=>h<6.5||h>19.5)(HOUR());
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -402,7 +403,7 @@ function paint(){let day=0,work=0;const accs={};
   dayA=a.ad!==undefined?+a.ad:D.reduce((s,d)=>s+d.acc.filter(x=>x.l===a.l).reduce((q,x)=>q+(+x.day||0),0),0),dd=a.bal>0?(a.bal-a.eq)/a.bal*100:0;
   [[a.br+' '+AC(a)+(a.d?' · демо':''),''],[who,''],[USD(+a.bal||0),'n'],[USD(+a.eq||0),'n'],[money(dayA),'n '+cls(dayA)],[dd.toFixed(1)+'%','n']]
    .forEach(([v,c])=>{const td=document.createElement('td');td.textContent=v;td.className=c;tr.append(td)});tb.append(tr)});
- $('tgo').hidden=LIVE;$('sub').textContent=LIVE?'Данные на '+new Date(P.t*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+(window.WXT||''):(TG?'⚠️ Это пример, не ваши счета — нажмите «🌲 Лес» в боте заново':'Пример данных · '+(window.WXT||'')+' · откройте из бота');
+ $('tgo').hidden=LIVE;$('sub').textContent=LIVE?'Данные на '+new Date(P.t*1000).toLocaleString('ru-RU',Object.assign({day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'},new URLSearchParams(location.search).get('tz')?{timeZone:new URLSearchParams(location.search).get('tz')}:{}))+' · '+(window.WXT||''):(TG?'⚠️ Это пример, не ваши счета — нажмите «🌲 Лес» в боте заново':'Пример данных · '+(window.WXT||'')+' · откройте из бота');
  if(sel<0)return;const d=D[sel];
  $('sName').textContent=LB(d);$('sAcc').textContent=d.acc.length+(d.acc.length>1?' счёта':' счёт');$('sDot').style.background=hex(ringColor(d));
  $('sSt').textContent=d.st==='trade'?(d.orders?(d.day<0?'Торгует, сегодня в минусе':'Торгует'):'Работает, ждёт сигнал'):'На паузе — спит';
