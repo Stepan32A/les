@@ -26,7 +26,7 @@ h1{font-size:22px;line-height:1.1;margin:0}
 .repw .kpi{border:7px solid transparent;background:linear-gradient(light-dark(#fffaf0,#1b2a36),light-dark(#fffaf0,#1b2a36)) padding-box,repeating-linear-gradient(45deg,#8a5a2b 0 5px,#c9944f 5px 10px,#6b4423 10px 15px,#b07a3a 15px 20px) border-box;border-radius:18px}
 .logi{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
 .kpi{display:grid;gap:10px;width:100%;max-height:calc(100vh - 90px);overflow:auto}
-.kpi .row{display:flex;gap:16px;flex-wrap:wrap}
+.kpi .row{display:flex;gap:16px;flex-wrap:wrap}.kpi .row[hidden]{display:none}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.rhead b{flex:1}#rHide span{display:inline}.rhead b{font-size:16px}
 .rbtn{min-height:36px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer;padding:0 10px}
 .kpi.min .full{display:none}
@@ -76,7 +76,8 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 <ellipse cx="80" cy="50" rx="5" ry="7" fill="#b07a3a"/><path d="M74 46Q80 39 86 46Z" fill="#6b4a2a"/><ellipse cx="92" cy="54" rx="4.5" ry="6.5" fill="#c08a4a"/><path d="M87 50Q92 44 97 50Z" fill="#6b4a2a"/></svg>
  <section class="kpi" id="rep" aria-label="Отчёт">
   <div class="rhead"><b><svg class="logi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8a5a2b"/><circle cx="12" cy="12" r="8.5" fill="#d9b07a"/><circle cx="12" cy="12" r="6" fill="none" stroke="#b07a3a" stroke-width="1"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#b07a3a" stroke-width="1"/><path d="M12 12L20 6" stroke="#6b4423" stroke-width="1.2"/></svg>Отчёт</b><button class="rbtn" id="rHide" type="button" aria-pressed="false" aria-label="Скрыть счета" title="Скрыть счета"><span>🙈</span><span class="ht"> Скрыть счета</span></button><button class="rbtn" id="rToggle" type="button" aria-expanded="true">Свернуть</button></div>
-  <div class="row"><div><span>Сегодня</span><b id="kDay"></b></div><div><span>Баланс всех</span><b id="kBal"></b></div><div class="full"><span>За неделю</span><b id="kWk"></b></div></div>
+  <div class="row"><div><span>Сегодня</span><b id="kDay"></b></div><div><span id="kBalL">Рабочие счета</span><b id="kBal"></b></div><div class="full"><span>За неделю</span><b id="kWk"></b></div></div>
+  <div class="row" id="kDemoR" hidden><div><span>Демо-счета</span><b id="kDemo"></b></div><div><span>Демо сегодня</span><b id="kDemoD"></b></div></div>
   <div class="row full"><div><span>Звери</span><b id="kSt"></b></div><div><span>Счета</span><b id="kAcc"></b></div><div><span>Брокеры</span><b id="kBr"></b></div></div>
   <div class="full" style="overflow-x:auto"><table class="rt"><thead><tr><th>Счёт</th><th>Звери</th><th class="n">Баланс</th><th class="n">Средства</th><th class="n">Сегодня</th><th class="n">Просадка</th></tr></thead><tbody id="rBody"></tbody></table></div>
  </section><svg class="br bm" viewBox="0 0 170 80" aria-hidden="true"><defs><path id="oakL2" d="M0 0C3-5 9-6 9-2C13-5 18-2 14 2C19 3 18 9 12 8C14 13 8 16 5 11C3 16-3 14 0 8C-4 9-6 4-1 2Z"/></defs>
@@ -186,7 +187,7 @@ for(let i=0;i<46;i++){const a=i/46*6.283+Math.sin(i*7)*.1,r=70+(i*37%5)*10,far=i
 let WX={rain:0,wind:0};
 function weather(){const b=Math.floor(Date.now()/9e5),r=Math.abs(Math.sin(b*12.9898)*43758.5453)%1,o=window.LES_WEATHER;
  WX=o?{rain:+/rain/.test(o),wind:+/wind/.test(o)}:r<.55?{rain:0,wind:0}:r<.75?{rain:0,wind:1}:r<.9?{rain:1,wind:0}:{rain:1,wind:1};
- WX.gold=window.LES_GOLD||D.reduce((q,d)=>q+d.day,0)>75;   // золотой дождь: за день заработано больше $75
+ WX.gold=window.LES_GOLD||D.filter(d=>!d.demo).reduce((q,d)=>q+d.day,0)>75;   // золотой дождь: за день на РАБОЧИХ счетах больше $75 (демо не в счёт)
  window.WXT=WX.gold?'золотой дождь':WX.rain?(WX.wind?'дождь и ветер':'дождь'):WX.wind?'ветер':'ясно';rainL.visible=!!(WX.rain||WX.gold);rainL.material.color.set(WX.gold?0xffcc33:0xb4cbd4);rainL.material.opacity=WX.gold?.9:.55}
 const rN=1400,rG=new THREE.BufferGeometry(),rA=new Float32Array(rN*6);
 for(let i=0;i<rN;i++){const x=Math.random()*56-28,y=Math.random()*30,z=Math.random()*56-28;rA.set([x,y,z,x,y-.7,z],i*6)}
@@ -196,14 +197,14 @@ const cloudM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transpar
 function applySky(){weather();const h=HOUR(),day=h>=7&&h<19,t=day?(h-7)/12:((h-19+24)%24)/12,a=Math.PI*t;
  const dir=new THREE.Vector3(-Math.cos(a),Math.sin(a)*.85+.05,-.55).normalize(),el=day?Math.sin(a):-Math.sin(a);
  const dk=Math.min(1,Math.max(0,(el+.08)*4))*(WX.rain?.6:1),dusk=Math.max(0,1-Math.abs(el)*5)*(WX.rain?.3:1);
- const top=mix(mix(col(0x1a2a55),col(0x4f9fe0),dk),col(0x6c7680),WX.rain*.6),hor=mix(mix(col(0x3b4f80),col(0xd6ecf2),dk),col(0xf0a46e),dusk*.8);
+ const top=mix(mix(col(0x2a3f78),col(0x4f9fe0),dk),col(0x6c7680),WX.rain*.6),hor=mix(mix(col(0x5a73a8),col(0xd6ecf2),dk),col(0xf0a46e),dusk*.8);   // ночь — лунная, не чёрная
  const q=skyG.attributes.position,c=skyG.attributes.color;
  for(let k=0;k<q.count;k++){const f=Math.pow(Math.min(1,Math.max(0,(q.getY(k)+8)/110)),.6),v=mix(hor,top,f);c.setXYZ(k,v.r,v.g,v.b)}c.needsUpdate=true;
  if(WX.rain)hor.lerp(col(0x8a949c),.5);S.fog.color.copy(hor);S.fog.far=WX.rain?120:175;sunM.visible=day;moon.visible=!day;(day?sunM:moon).position.copy(dir).multiplyScalar(140);
  stars.material.opacity=1-dk;sun.position.copy(dir).multiplyScalar(50);
- sun.intensity=day?.25+.85*dk:.55;sun.color.copy(day?mix(col(0xfff1d0),col(0xffa860),dusk):col(0xa8c0ff));
- hemi.intensity=.5+.3*dk;hemi.color.copy(mix(col(0x6b7fa8),col(0xfff6e0),dk));hemi.groundColor.copy(mix(col(0x1a2a1a),col(0x4a6b3a),dk));
- ground.material.color.copy(mix(col(0x2e4a36),col(0x6f9a62),dk));cloudM.color.copy(WX.gold?col(0xffd766):WX.rain?col(0x8d959c):mix(col(0x9aa6c6),col(0xffffff),dk))}
+ sun.intensity=day?.25+.85*dk:.85;sun.color.copy(day?mix(col(0xfff1d0),col(0xffa860),dusk):col(0xa8c0ff));
+ hemi.intensity=.85-.05*dk;hemi.color.copy(mix(col(0x9fb2dc),col(0xfff6e0),dk));hemi.groundColor.copy(mix(col(0x34503a),col(0x4a6b3a),dk));
+ ground.material.color.copy(mix(col(0x46704f),col(0x6f9a62),dk));cloudM.color.copy(WX.gold?col(0xffd766):WX.rain?col(0x8d959c):mix(col(0x9aa6c6),col(0xffffff),dk))}
 applySky();setInterval(applySky,60000);
 
 const mats={};
@@ -386,13 +387,16 @@ function paint(){let day=0,work=0;const accs={};
  D.forEach(d=>{day+=d.day;if(d.st==='trade')work++;d.acc.forEach(a=>{accs[a.l]=a});
   d.chip.lastChild.textContent=LB(d);d.el.firstChild.textContent=(d.demo?'ДЕМО · ':'')+LB(d)+(d.hungry?' · голоден':d.st==='rest'?' · zZ':'');
   d.el.lastChild.textContent=money(d.day);d.el.lastChild.className=cls(d.day);d.dot.style.background=hex(ringColor(d))});
- const A=Object.values(accs),br={};let bal=0,real=0;A.forEach(a=>{bal+=+a.bal||0;if(!a.d)real++;br[a.br]=(br[a.br]||0)+1});
- if(A.length&&A.every(a=>a.ad!==undefined)){day=A.reduce((s,a)=>s+(+a.ad||0),0)}const b0=bal-day;   // как FXmonitor: весь счёт
+ const A=Object.values(accs),br={};let real=0;A.forEach(a=>{if(!a.d)real++;br[a.br]=(br[a.br]||0)+1});
+ const RA=A.filter(a=>!a.d),DA=A.filter(a=>a.d),M=RA.length?RA:DA,sum=(L,k)=>L.reduce((s,a)=>s+(+a[k]||0),0);   // рабочие и демо — раздельно
+ const bal=sum(M,'bal');if(M.length&&M.every(a=>a.ad!==undefined))day=sum(M,'ad');else if(RA.length)day=D.filter(d=>!d.demo).reduce((s,d)=>s+d.day,0);const b0=bal-day;   // как FXmonitor: весь счёт
  $('kDay').textContent=money(day)+(LIVE&&b0>0?' · '+(day>=0?'+':'−')+Math.abs(day/b0*100).toFixed(2)+'%':'');$('kDay').className=cls(day);$('kBal').textContent=USD(bal);
+ $('kBalL').textContent=RA.length||!DA.length?'Рабочие счета':'Демо-счета';
+ $('kDemoR').hidden=!(RA.length&&DA.length);if(RA.length&&DA.length){$('kDemo').textContent=USD(sum(DA,'bal'));const dd=sum(DA,'ad');$('kDemoD').textContent=money(dd);$('kDemoD').className=cls(dd)}
  $('kSt').textContent=work+' работают · '+(D.length-work)+' спят';
  $('kAcc').textContent=real+' рабочих · '+(A.length-real)+' демо';
  $('kBr').textContent=Object.entries(br).map(([k,n])=>k+' '+n).join(' · ')||'—';
- const wk=A.length&&A.every(a=>a.aw!==undefined)?A.reduce((s,a)=>s+(+a.aw||0),0):D.reduce((s,d)=>s+d.week,0);$('kWk').textContent=money(wk);$('kWk').className=cls(wk);
+ const wk=M.length&&M.every(a=>a.aw!==undefined)?sum(M,'aw'):D.filter(d=>!d.demo||!RA.length).reduce((s,d)=>s+d.week,0);$('kWk').textContent=money(wk);$('kWk').className=cls(wk);
  const tb=$('rBody');tb.replaceChildren();
  A.forEach(a=>{const tr=document.createElement('tr'),who=D.filter(d=>d.acc.some(x=>x.l===a.l)).map(LB).join(', '),
   dayA=a.ad!==undefined?+a.ad:D.reduce((s,d)=>s+d.acc.filter(x=>x.l===a.l).reduce((q,x)=>q+(+x.day||0),0),0),dd=a.bal>0?(a.bal-a.eq)/a.bal*100:0;
